@@ -24,7 +24,7 @@ class Agentrinse < Formula
     assert_equal version.to_s, shell_output("#{bin}/agentrinse --version").strip
 
     home = testpath/"home"
-    cursor = home/"Library/Application Support/Cursor"
+    cursor = home/(OS.mac? ? "Library/Application Support/Cursor" : ".config/Cursor")
     copilot = home/".copilot"
     opencode = home/".local/share/opencode"
 
