@@ -6,8 +6,8 @@ require "json"
 class Agentrinse < Formula
   desc "Fail-closed cleanup for developer agent state and Git worktrees"
   homepage "https://github.com/vincentkoc/agentrinse"
-  url "https://github.com/vincentkoc/agentrinse/releases/download/v1.5.0/agentrinse-1.5.0.tgz"
-  sha256 "f4b580381c84dda5253d928cfe4a92fa3dd0e579644e23701d03bcf38b15bf38"
+  url "https://github.com/vincentkoc/agentrinse/releases/download/v1.6.0/agentrinse-1.6.0.tgz"
+  sha256 "2073ad68faf217bf5f7f2e8b56e9622987269148a4d74fc4f993340fe163d886"
   license "MIT"
 
   depends_on "node"
