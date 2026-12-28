@@ -14,6 +14,7 @@ You can also install a specific formula directly:
 ```bash
 brew install vincentkoc/tap/slacrawl
 brew install vincentkoc/tap/autosecure
+brew install vincentkoc/tap/keymaker
 brew install vincentkoc/tap/crawlbar
 ```
 
