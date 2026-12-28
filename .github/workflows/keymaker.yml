@@ -35,9 +35,11 @@ jobs:
         with:
           core: false
           cask: false
-      - name: Install the candidate formula from this checkout
+      - name: Install the exact candidate formula
         run: |
-          brew tap vincentkoc/tap "file://$GITHUB_WORKSPACE"
+          brew tap vincentkoc/tap
+          test "$(git -C "$(brew --repo vincentkoc/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$(brew --repo vincentkoc/tap)" remote get-url origin)" = "https://github.com/vincentkoc/homebrew-tap"
           brew install --formula vincentkoc/tap/keymaker
           brew test vincentkoc/tap/keymaker
           "$(brew --prefix vincentkoc/tap/keymaker)/bin/keymaker" --version
