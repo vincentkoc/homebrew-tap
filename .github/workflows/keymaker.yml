@@ -1,0 +1,45 @@
+name: Keymaker formula
+
+on:
+  pull_request:
+    paths:
+      - Formula/keymaker.rb
+      - .github/workflows/keymaker.yml
+  push:
+    branches: [main]
+    paths:
+      - Formula/keymaker.rb
+      - .github/workflows/keymaker.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29
+        with:
+          core: false
+          cask: false
+      - name: Install the exact candidate formula
+        run: |
+          brew tap vincentkoc/tap
+          test "$(git -C "$(brew --repo vincentkoc/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$(brew --repo vincentkoc/tap)" remote get-url origin)" = "https://github.com/vincentkoc/homebrew-tap"
+          brew install --formula vincentkoc/tap/keymaker
+          brew test vincentkoc/tap/keymaker
+          "$(brew --prefix vincentkoc/tap/keymaker)/bin/keymaker" --version
