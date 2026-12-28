@@ -1,8 +1,8 @@
 class Tokenjuice < Formula
   desc "Lean output compaction for terminal-heavy agent workflows"
   homepage "https://github.com/vincentkoc/tokenjuice"
-  url "https://github.com/vincentkoc/tokenjuice/releases/download/v0.11.3/tokenjuice-v0.11.3.tar.gz"
-  sha256 "6fa176f455e2a5d8bb583ab8ac0dbe9dc7ba6cebd157f4c149a36b9533d90661"
+  url "https://github.com/vincentkoc/tokenjuice/releases/download/v0.12.0/tokenjuice-v0.12.0.tar.gz"
+  sha256 "c4ba395a932135e6928ed984f4c77c308150d01732e6baf4e83282965da1f8c8"
   license "MIT"
 
   depends_on "node"
@@ -18,6 +18,6 @@ class Tokenjuice < Formula
   end
 
   test do
-    assert_equal "0.11.3", shell_output("#{bin}/tokenjuice --version").strip
+    assert_equal "0.12.0", shell_output("#{bin}/tokenjuice --version").strip
   end
 end
