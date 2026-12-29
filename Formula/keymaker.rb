@@ -1,26 +1,26 @@
 class Keymaker < Formula
   desc "Pass scoped credentials to commands and temporary SSH agents"
   homepage "https://github.com/vincentkoc/keymaker"
-  version "0.1.0"
+  version "0.3.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/vincentkoc/keymaker/releases/download/v0.1.0/keymaker-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "79074c47f9b6a744f0406ca76468ccf6cc69fa337e0879249d893056a7e18f14"
+      url "https://github.com/vincentkoc/keymaker/releases/download/v0.3.1/keymaker-0.3.1-aarch64-apple-darwin.tar.gz"
+      sha256 "8085a240a6c4f0e6cfc167a3871c001517d07e11ae6812cef3c1981f800a5355"
     else
-      url "https://github.com/vincentkoc/keymaker/releases/download/v0.1.0/keymaker-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "1803165a3b4421d6ea10cecb9f9e3d66d34883b2cdc9dc9c07f5b3cd5ea6388c"
+      url "https://github.com/vincentkoc/keymaker/releases/download/v0.3.1/keymaker-0.3.1-x86_64-apple-darwin.tar.gz"
+      sha256 "6b5df0e67eb84e018d9d8e999263f4e19e8e4404c885592c7a2041b1c251e653"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/vincentkoc/keymaker/releases/download/v0.1.0/keymaker-0.1.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "07b3e0499edfcb969b701ae3a54f37e2475865b46ed0e7486ef8b9f15eca25fd"
+      url "https://github.com/vincentkoc/keymaker/releases/download/v0.3.1/keymaker-0.3.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "ba16016ee93f2095e6f6747364b504c18e38b3772feb7b634c541372e28d8bb5"
     else
-      url "https://github.com/vincentkoc/keymaker/releases/download/v0.1.0/keymaker-0.1.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "dcb69a22b4dca3f5c28104ffdbda6708efd7287a7f602bd82a60e59d95d43d46"
+      url "https://github.com/vincentkoc/keymaker/releases/download/v0.3.1/keymaker-0.3.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "e78065fb576e01639a8ae71c94e94d6bff36f7c0fc3c96c315fd91ee9f079650"
     end
   end
 
